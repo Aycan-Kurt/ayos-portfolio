@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (new URLSearchParams(location.search).get("app") === "1") {
+            document.documentElement.classList.add("embedded-app");
+        } else {
+            location.replace("index.html?open=tasks");
+        }
+    </script>
+    <title>AyOS | Tasks</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="app-frame.css">
+    <link rel="stylesheet" href="cursors.css">
+    <script src="app-bridge.js" defer></script>
+    <script src="todo.js" defer></script>
+    <script src="priority.js" defer></script>
+    <script src="https://cdn.tailwindcss.com" defer></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-200 via-purple-300 to-pink-200 text-gray-800">
+
+    <div id="top" class="min-h-screen pb-28">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-5">
+            <a href="index.html" class="flex items-center gap-3 rounded-xl">
+                <span class="bg-indigo-600 text-white font-bold px-3 py-2 rounded-xl shadow">Ay</span>
+                <div>
+                    <h1 class="text-xl font-bold text-indigo-950">AyOS</h1>
+                    <p class="text-xs text-indigo-700">Personal Operating System · v1.0</p>
+                </div>
+            </a>
+
+            <span class="hidden sm:block text-sm text-indigo-900">
+                Aycan Kurt's Desktop
+            </span>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Desktop Shortcuts -->
+            <nav aria-label="Desktop shortcuts"
+                 class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-3 content-start">
+
+                <a href="index.html"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/40 hover:-translate-y-1 transition">
+                    <span class="w-16 h-16 bg-purple-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">🏠</span>
+                    <span class="text-sm font-medium text-indigo-950">Home</span>
+                </a>
+
+                <a href="myprojects.html"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/40 hover:-translate-y-1 transition">
+                    <span class="w-16 h-16 bg-blue-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">📁</span>
+                    <span class="text-sm font-medium text-indigo-950">Projects</span>
+                </a>
+
+                <a href="#tasks"
+                   data-window-action="open"
+                   data-window-id="tasks"
+                   aria-current="page"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl bg-white/60 border border-white shadow-sm">
+                    <span class="w-16 h-16 bg-green-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">✅</span>
+                    <span class="text-sm font-bold text-indigo-950">Tasks</span>
+                </a>
+
+                <a href="contact.html"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/40 hover:-translate-y-1 transition">
+                    <span class="w-16 h-16 bg-pink-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">✉️</span>
+                    <span class="text-sm font-medium text-indigo-950">Contact</span>
+                </a>
+            </nav>
+
+            <!-- Tasks Window -->
+            <main class="lg:col-span-10 min-w-0">
+
+                <section id="tasks"
+                         class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl border border-white overflow-hidden">
+
+                    <!-- Window Controls -->
+                    <div class="flex items-center justify-between bg-slate-100 px-5 py-3 border-b border-slate-200">
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">✅</span>
+                            <span class="text-sm font-semibold text-slate-700">
+                                This PC / Aycan / Tasks
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-1 text-slate-600 text-sm">
+
+                            <button type="button"
+                                    data-window-action="minimize"
+                                    data-window-id="tasks"
+                                    data-minimize-button
+                                    aria-label="Minimize Tasks window"
+                                    title="Minimize / Restore"
+                                    class="w-8 h-8 rounded-md hover:bg-slate-200 transition">
+                                —
+                            </button>
+
+                            <button type="button"
+                                    data-window-action="maximize"
+                                    data-window-id="tasks"
+                                    data-maximize-button
+                                    aria-label="Maximize Tasks window"
+                                    title="Maximize / Restore"
+                                    class="w-8 h-8 rounded-md hover:bg-slate-200 transition">
+                                □
+                            </button>
+
+                            <button type="button"
+                                    data-window-action="close"
+                                    data-window-id="tasks"
+                                    aria-label="Close Tasks window"
+                                    title="Close"
+                                    class="w-8 h-8 rounded-md hover:bg-red-500 hover:text-white transition">
+                                ×
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Folder Path -->
+                    <nav data-window-content
+                         aria-label="Folder path"
+                         class="flex items-center gap-2 px-5 py-3 bg-white border-b border-gray-200 text-xs text-gray-500">
+
+                        <a href="index.html" class="hover:text-indigo-700">
+                            Home
+                        </a>
+                        <span>/</span>
+                        <span>Aycan Kurt</span>
+                        <span>/</span>
+                        <span class="text-indigo-700 font-semibold">
+                            Tasks
+                        </span>
+                    </nav>
+
+                    <!-- Application Content -->
+                    <div data-window-content class="p-5 sm:p-8">
+
+                        <div class="mb-8">
+                            <p class="text-xs text-indigo-600 font-semibold uppercase tracking-widest mb-2">
+                                Task Manager
+                            </p>
+
+                            <h1 class="text-3xl font-extrabold text-indigo-950">
+                                My To-Do List
+                            </h1>
+
+                            <p class="text-gray-500 mt-3">
+                                Organize your daily tasks and track your progress.
+                            </p>
+                        </div>
+
+                        <!-- Add Task With Priority -->
+                        <form id="taskForm"
+                              class="flex flex-col sm:flex-row gap-3 mb-8">
+
+                            <input type="text"
+                                   id="taskInput"
+                                   placeholder="What do you need to do?"
+                                   aria-label="Task name"
+                                   class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                            <!-- AyOS Custom Priority Dropdown -->
+                            <div id="priorityPicker"
+                                 class="relative w-full sm:w-44 shrink-0">
+
+                                <span id="priorityFieldLabel" class="sr-only">
+                                    Task priority
+                                </span>
+
+                                <!-- Selected priority value for todo.js -->
+                                <input type="hidden"
+                                       id="priorityInput"
+                                       name="priority"
+                                       value="Medium">
+
+                                <!-- Dropdown Toggle -->
+                                <button id="priorityToggle"
+                                        type="button"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                        aria-controls="priorityMenu"
+                                        aria-labelledby="priorityFieldLabel priorityLabel"
+                                        class="w-full min-h-[48px] flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/90 border border-indigo-200 text-indigo-950 shadow-sm hover:border-indigo-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+
+                                    <span class="flex items-center gap-2">
+
+                                        <span id="priorityDot"
+                                              class="w-3 h-3 rounded-full bg-amber-400 shadow-sm shrink-0">
+                                        </span>
+
+                                        <span id="priorityLabel"
+                                              class="text-sm font-medium">
+                                            Medium
+                                        </span>
+                                    </span>
+
+                                    <svg class="w-4 h-4 text-indigo-600 shrink-0"
+                                         aria-hidden="true"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="2"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+
+                                <!-- Custom Priority Menu -->
+                                <div id="priorityMenu"
+                                     role="listbox"
+                                     aria-labelledby="priorityFieldLabel"
+                                     class="hidden absolute z-50 top-full left-0 right-0 mt-2 p-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-indigo-100 ring-1 ring-white/70 shadow-2xl">
+
+                                    <!-- High Priority -->
+                                    <button type="button"
+                                            role="option"
+                                            aria-selected="false"
+                                            data-priority-value="High"
+                                            class="w-full flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-sm text-indigo-950 hover:bg-rose-50 focus:bg-rose-50 focus:outline-none transition">
+
+                                        <span class="flex items-center gap-3">
+                                            <span class="w-3 h-3 rounded-full bg-rose-500 shadow-sm"></span>
+                                            High
+                                        </span>
+
+                                        <span data-priority-check
+                                              class="hidden text-indigo-600 font-bold"
+                                              aria-hidden="true">✓</span>
+                                    </button>
+
+                                    <!-- Medium Priority -->
+                                    <button type="button"
+                                            role="option"
+                                            aria-selected="true"
+                                            data-priority-value="Medium"
+                                            class="w-full flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-sm text-indigo-950 bg-indigo-50 font-semibold hover:bg-indigo-100 focus:bg-indigo-100 focus:outline-none transition">
+
+                                        <span class="flex items-center gap-3">
+                                            <span class="w-3 h-3 rounded-full bg-amber-400 shadow-sm"></span>
+                                            Medium
+                                        </span>
+
+                                        <span data-priority-check
+                                              class="text-indigo-600 font-bold"
+                                              aria-hidden="true">✓</span>
+                                    </button>
+
+                                    <!-- Low Priority -->
+                                    <button type="button"
+                                            role="option"
+                                            aria-selected="false"
+                                            data-priority-value="Low"
+                                            class="w-full flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-sm text-indigo-950 hover:bg-emerald-50 focus:bg-emerald-50 focus:outline-none transition">
+
+                                        <span class="flex items-center gap-3">
+                                            <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-sm"></span>
+                                            Low
+                                        </span>
+
+                                        <span data-priority-check
+                                              class="hidden text-indigo-600 font-bold"
+                                              aria-hidden="true">✓</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Add Task Button -->
+                            <button type="submit"
+                                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition">
+                                + Add Task
+                            </button>
+                        </form>
+
+                        <!-- Search Tasks -->
+                        <div class="mb-8">
+
+                            <label for="searchInput"
+                                   class="block text-sm font-semibold text-indigo-950 mb-2">
+                                Search Tasks
+                            </label>
+
+                            <input type="search"
+                                   id="searchInput"
+                                   placeholder="Search your tasks..."
+                                   autocomplete="off"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Validation Message -->
+                        <p id="taskMessage"
+                           role="alert"
+                           class="hidden text-sm text-red-600 mb-5"></p>
+
+                        <!-- Task Counters -->
+                        <div class="grid grid-cols-3 gap-3 mb-8">
+
+                            <div class="bg-indigo-50 rounded-xl p-4 text-center">
+                                <p id="totalTasks"
+                                   class="text-3xl font-bold text-indigo-700">
+                                    0
+                                </p>
+                                <p class="text-sm text-gray-500">Total</p>
+                            </div>
+
+                            <div class="bg-green-50 rounded-xl p-4 text-center">
+                                <p id="completedTasks"
+                                   class="text-3xl font-bold text-green-700">
+                                    0
+                                </p>
+                                <p class="text-sm text-gray-500">Completed</p>
+                            </div>
+
+                            <div class="bg-pink-50 rounded-xl p-4 text-center">
+                                <p id="remainingTasks"
+                                   class="text-3xl font-bold text-pink-700">
+                                    0
+                                </p>
+                                <p class="text-sm text-gray-500">Remaining</p>
+                            </div>
+                        </div>
+
+                        <!-- Task Progress -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-5 mb-8">
+
+                            <div class="flex justify-between items-center mb-3">
+
+                                <h3 class="font-semibold text-indigo-950">
+                                    Task Progress
+                                </h3>
+
+                                <span id="progressText"
+                                      class="font-bold text-indigo-700">
+                                    0%
+                                </span>
+                            </div>
+
+                            <div id="progressContainer"
+                                 class="w-full bg-gray-200 rounded-full h-4 overflow-hidden"
+                                 role="progressbar"
+                                 aria-label="Task completion progress"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 aria-valuenow="0">
+
+                                <div id="progressBar"
+                                     class="bg-gradient-to-r from-indigo-500 to-green-400 h-4 rounded-full transition-all duration-500"
+                                     style="width: 0%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Task List and Filters -->
+                        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+                            <h2 class="text-xl font-bold text-indigo-950">
+                                Your Tasks
+                            </h2>
+
+                            <div class="flex flex-wrap gap-2"
+                                 role="group"
+                                 aria-label="Filter tasks by status">
+
+                                <!-- All Tasks -->
+                                <button type="button"
+                                        data-task-filter="all"
+                                        aria-pressed="true"
+                                        class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    All
+                                </button>
+
+                                <!-- Active Tasks -->
+                                <button type="button"
+                                        data-task-filter="active"
+                                        aria-pressed="false"
+                                        class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    Active
+                                </button>
+
+                                <!-- Completed Tasks -->
+                                <button type="button"
+                                        data-task-filter="completed"
+                                        aria-pressed="false"
+                                        class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    Completed
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Task List -->
+                        <ul id="taskList" class="space-y-3"></ul>
+
+                        <!-- No Search or Filter Results -->
+                        <div id="noResultsMessage"
+                             class="hidden text-center bg-yellow-50 rounded-xl p-8 mb-4">
+
+                            <p class="text-3xl mb-2">🔍</p>
+
+                            <p id="noResultsTitle"
+                               class="font-semibold text-yellow-800">
+                                No matching tasks found!
+                            </p>
+
+                            <p id="noResultsDescription"
+                               class="text-sm text-gray-500 mt-2">
+                                Try searching for something else.
+                            </p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyMessage"
+                             class="text-center bg-indigo-50 rounded-xl p-10">
+
+                            <p class="text-4xl mb-3">📝</p>
+
+                            <p class="font-semibold text-indigo-900">
+                                No tasks yet!
+                            </p>
+
+                            <p class="text-sm text-gray-500 mt-2">
+                                Add your first task to get started.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div data-window-content
+                         class="flex items-center justify-between gap-3 flex-wrap bg-slate-50 border-t border-slate-200 px-5 py-3">
+
+                        <span class="text-xs text-gray-500">
+                            AyOS Task Manager
+                        </span>
+
+                        <span class="text-xs text-green-700 font-semibold">
+                            ● Application ready
+                        </span>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-indigo-900 px-6 py-6">
+
+            <p>&copy; 2026 Aycan Kurt - Personal Portfolio</p>
+
+            <p class="mt-1">
+                AyOS v1.0 | Built with HTML, Tailwind CSS &amp; JavaScript
+            </p>
+        </footer>
+    </div>
+
+    <!-- Dock -->
+    <nav aria-label="AyOS Dock"
+         class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 sm:gap-3 bg-white/80 backdrop-blur-md border border-white/60 rounded-2xl shadow-xl px-3 sm:px-4 py-3 max-w-full">
+
+        <a href="index.html"
+           aria-label="AyOS Desktop"
+           class="bg-indigo-600 text-white font-bold w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center hover:bg-purple-600 hover:scale-110 transition">
+            Ay
+        </a>
+
+        <span class="w-px h-8 bg-gray-300" aria-hidden="true"></span>
+
+        <a href="index.html"
+           aria-label="Desktop"
+           title="Desktop"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-100 flex items-center justify-center text-2xl hover:scale-110 transition">
+            🏠
+        </a>
+
+        <a href="myprojects.html"
+           aria-label="Projects"
+           title="Projects"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl hover:scale-110 transition">
+            📁
+        </a>
+
+        <a href="todo.html"
+           aria-label="Tasks"
+           aria-current="page"
+           title="Tasks"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-green-100 ring-2 ring-green-500 flex items-center justify-center text-2xl hover:scale-110 transition">
+            ✅
+        </a>
+
+        <a href="contact.html"
+           aria-label="Contact"
+           title="Contact"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-pink-100 flex items-center justify-center text-2xl hover:scale-110 transition">
+            ✉️
+        </a>
+
+        <span class="w-px h-8 bg-gray-300" aria-hidden="true"></span>
+
+        <a href="Aycan_Kurt_CV.pdf"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="View CV"
+           title="View CV"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-100 flex items-center justify-center text-2xl hover:scale-110 transition">
+            📄
+        </a>
+    </nav>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="deleteModal"
+         class="hidden fixed inset-0 z-[100] bg-indigo-950/60 backdrop-blur-sm px-4 py-6 overflow-y-auto"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="deleteModalTitle"
+         aria-describedby="deleteModalDescription">
+
+        <div class="min-h-full flex items-center justify-center pointer-events-none">
+
+            <div class="pointer-events-auto w-full max-w-md overflow-hidden rounded-3xl bg-white/95 backdrop-blur-xl border border-white shadow-2xl">
+
+                <!-- Gradient Header -->
+                <div class="h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-400"></div>
+
+                <div class="p-6 sm:p-8">
+
+                    <div class="flex items-center gap-3 mb-5">
+
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center text-3xl shadow-sm">
+                            🔒
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+                                AyOS Security Check
+                            </p>
+
+                            <h2 id="deleteModalTitle"
+                                class="text-2xl font-extrabold text-indigo-950">
+                                Delete this task?
+                            </h2>
+                        </div>
+                    </div>
+
+                    <p id="deleteModalDescription"
+                       class="text-gray-600 text-sm mb-3">
+                        Solve a quick math question to prevent accidental deletion.
+                    </p>
+
+                    <!-- Selected Task -->
+                    <p id="deleteTaskName"
+                       class="mb-5 px-4 py-3 rounded-xl bg-indigo-50 text-indigo-900 font-semibold break-words">
+                    </p>
+
+                    <!-- Math Verification -->
+                    <form id="deleteForm">
+
+                        <div class="rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border border-indigo-100 px-5 py-5 text-center mb-5">
+
+                            <p class="text-xs font-semibold tracking-widest uppercase text-indigo-500 mb-2">
+                                Solve to confirm
+                            </p>
+
+                            <p id="deleteQuestion"
+                               class="text-4xl font-black text-indigo-950 tracking-wide">
+                                4 + 7 = ?
+                            </p>
+                        </div>
+
+                        <label for="deleteAnswer"
+                               class="block text-sm font-semibold text-indigo-950 mb-2">
+                            Your answer
+                        </label>
+
+                        <input id="deleteAnswer"
+                               type="text"
+                               inputmode="numeric"
+                               autocomplete="off"
+                               placeholder="Enter the sum"
+                               class="w-full px-4 py-3 rounded-xl border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2">
+
+                        <p id="deleteError"
+                           role="alert"
+                           class="hidden text-sm text-rose-600 font-medium mb-3">
+                        </p>
+
+                        <!-- Modal Buttons -->
+                        <div class="flex flex-col-reverse sm:flex-row gap-3 mt-5">
+
+                            <button id="cancelDeleteButton"
+                                    type="button"
+                                    class="flex-1 px-5 py-3 rounded-xl font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    class="flex-1 px-5 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md transition">
+                                Verify &amp; Delete
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

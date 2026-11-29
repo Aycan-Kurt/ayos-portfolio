@@ -1,0 +1,58 @@
+/* A pencil over the paper; the green mark is drawn only after Tasks confirms saving. */
+.ayos-desktop #stickyNote,
+.ayos-desktop #stickyNote * {
+    cursor: var(--cursor-pencil, crosshair) !important;
+}
+#stickyTaskPreview .sticky-task-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    border-bottom: 1px solid rgba(163, 129, 71, .16);
+}
+#stickyTaskPreview .sticky-task-row:last-child { border-bottom: 0; }
+#stickyTaskPreview .sticky-task-check {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    padding: 0;
+    border: 1.5px solid #b59d88;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .58);
+    color: #258750;
+    transition: border-color .18s, background .18s;
+    overflow: visible;
+}
+#stickyTaskPreview .sticky-task-check:hover { border-color: #6ba071; background: #fffdf2; }
+#stickyTaskPreview .sticky-task-check:focus-visible { outline: 2px solid #7a58b5; outline-offset: 3px; }
+#stickyTaskPreview .sticky-task-check.is-saving { opacity: .6; }
+#stickyTaskPreview .sticky-task-check.is-complete { border-color: #75b78a; background: #eff9df; }
+#stickyTaskPreview .sticky-task-check:disabled:not(.is-complete):not(.is-saving) { opacity: .45; }
+.sticky-check-art { position: absolute; width: 27px; height: 27px; inset: -4px; overflow: visible; pointer-events: none; }
+.sticky-check-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sticky-writing-pencil { opacity: 0; }
+.is-complete .sticky-check-line { animation: sticky-draw-check .62s .04s ease-out forwards; }
+.is-complete .sticky-writing-pencil { animation: sticky-write-pencil .7s ease-out forwards; }
+.sticky-task-title { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #715a4d; }
+.sticky-task-row.is-complete .sticky-task-title { text-decoration: line-through; text-decoration-color: #64a27b; color: #6e8a61; }
+.sticky-task-priority { flex-shrink: 0; padding: 3px 6px; border-radius: 20px; font-size: 8px; font-weight: 600; }
+.sticky-task-priority.priority-high { color: #a8596c; background: #f9e5e4; }
+.sticky-task-priority.priority-medium { color: #947036; background: #f6e6b6; }
+.sticky-task-priority.priority-low { color: #5a8c64; background: #e6eed2; }
+.sticky-feedback { margin: 6px 0 4px; font-size: 9px; line-height: 1.5; color: #52764a; overflow-wrap: anywhere; }
+.sticky-feedback:empty { height: 0; margin: 0; overflow: hidden; }
+@keyframes sticky-draw-check { to { stroke-dashoffset: 0; } }
+@keyframes sticky-write-pencil {
+    0% { opacity: 0; transform: translate(5px, 14px) scale(.78); }
+    9% { opacity: 1; transform: translate(5px, 14px) scale(.78); }
+    36% { opacity: 1; transform: translate(11px, 20px) scale(.78); }
+    87% { opacity: 1; transform: translate(24px, 6px) scale(.78); }
+    100% { opacity: 0; transform: translate(27px, 1px) scale(.78); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .is-complete .sticky-check-line { animation: none; stroke-dashoffset: 0; }
+    .is-complete .sticky-writing-pencil { animation: none; opacity: 0; }
+}

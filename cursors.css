@@ -1,0 +1,12 @@
+/* Local SVG cursors also work when the portfolio is opened directly from disk. */
+:root {
+    --cursor-pixel: url("cursor-pixel.svg") 2 1, default;
+    --cursor-pencil: url("cursor-pencil.svg") 3 28, crosshair;
+}
+html, body, body * { cursor: var(--cursor-pixel) !important; }
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea, [contenteditable="true"] { cursor: text !important; }
+body .resize-handle[data-direction="n"], body .resize-handle[data-direction="s"] { cursor: ns-resize !important; }
+body .resize-handle[data-direction="e"], body .resize-handle[data-direction="w"] { cursor: ew-resize !important; }
+body .resize-handle[data-direction="ne"], body .resize-handle[data-direction="sw"] { cursor: nesw-resize !important; }
+body .resize-handle[data-direction="nw"], body .resize-handle[data-direction="se"] { cursor: nwse-resize !important; }
+body .desktop-note, body .desktop-note * { cursor: var(--cursor-pencil) !important; }

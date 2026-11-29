@@ -1,0 +1,9 @@
+# Local tooling and environment files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vercel/
+.env
+.env.*
+*.log

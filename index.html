@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ddd7f6">
+  <meta name="description" content="Step into AyOS, Aycan Kurt's interactive desktop portfolio. Explore my projects, experience and skills, or organise your tasks.">
+  <title>AyOS — Aycan Kurt's Desktop</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <script>document.documentElement.classList.add("booting"); window.ayosBootStartedAt = performance.now();</script>
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="cursors.css">
+  <link rel="stylesheet" href="sticky-interactions.css">
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="apps.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="boot.js" defer></script>
+  <script src="welcome.js" defer></script>
+  <script src="trash.js" defer></script>
+  <script src="media.js" defer></script>
+  <script src="windows.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="sticky.js" defer></script>
+  <script src="guide.js" defer></script>
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <noscript><style>.boot-screen { display: none !important; }</style></noscript>
+</head>
+<body class="ayos-desktop" data-guide="on">
+  <div id="bootScreen" class="boot-screen" aria-hidden="true">
+    <img class="boot-logo" src="favicon.png" alt="" width="112" height="112">
+    <div class="boot-progress"><span></span></div>
+  </div>
+  <header class="system-bar">
+    <a class="system-brand" href="index.html" aria-label="AyOS desktop"><span class="brand-mark">Ay</span><strong>AyOS</strong></a>
+    <span class="system-menu-text">Desktop</span><span id="activeAppLabel">Personal workspace</span>
+    <div class="system-tray">
+      <span class="system-connection" title="Your personal workspace"><span aria-hidden="true">◉</span> <span>Made to explore</span></span>
+      <button id="clockButton" type="button" aria-label="Open calendar" aria-expanded="false" aria-controls="calendarPanel"><time id="systemTime">--:--</time><span id="systemDate"></span></button>
+    </div>
+  </header>
+  <main id="desktop" class="desktop-workspace" aria-label="Aycan Kurt's desktop">
+    <div class="wallpaper-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="desktop-intro">
+      <h1 class="desktop-title sr-only">Aycan Kurt’s Personal Operating System</h1>
+      <svg class="desktop-stamp" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="stampInk" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="noise"/>
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.45" result="speckle"/>
+            <feComposite in="SourceGraphic" in2="speckle" operator="in" result="speckled"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/>
+            <feDisplacementMap in="speckled" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <path id="stampRing" d="M 150,150 m -107,0 a 107,107 0 1,1 214,0 a 107,107 0 1,1 -214,0"/>
+        </defs>
+        <g filter="url(#stampInk)" fill="currentColor" stroke="currentColor">
+          <circle cx="150" cy="150" r="141" fill="none" stroke-width="7"/>
+          <circle cx="150" cy="150" r="129" fill="none" stroke-width="2"/>
+          <circle cx="150" cy="150" r="86" fill="none" stroke-width="2.5"/>
+          <circle cx="150" cy="150" r="80" fill="none" stroke-width="1"/>
+          <text class="stamp-ring-text" stroke="none"><textPath href="#stampRing" startOffset="0" textLength="660" lengthAdjust="spacing">AYCAN KURT’S PERSONAL OPERATING SYSTEM ✦</textPath></text>
+          <text x="150" y="110" text-anchor="middle" class="stamp-stars" stroke="none">★ ★ ★</text>
+          <text x="150" y="160" text-anchor="middle" class="stamp-main" stroke="none">AyOS</text>
+          <line x1="92" y1="172" x2="208" y2="172" stroke-width="2"/>
+          <text x="150" y="187" text-anchor="middle" class="stamp-sub" stroke="none">SOFTWARE ENGINEER</text>
+          <line x1="102" y1="195" x2="198" y2="195" stroke-width="2"/>
+          <text x="150" y="212" text-anchor="middle" class="stamp-year" stroke="none">· EST. 2022 ·</text>
+        </g>
+      </svg>
+    </div>
+    <nav class="desktop-icons" aria-label="Desktop files and applications">
+<a class="desktop-icon" data-app="about" href="#about" draggable="false" title="Double-click to open About Me">
+        <span class="app-icon icon-profile" aria-hidden="true"><span class="icon-symbol">👩🏻‍💻</span></span>
+        <span class="icon-name">About Me</span>
+      </a>
+<a class="desktop-icon" data-app="projects" href="#projects" draggable="false" title="Double-click to open Projects">
+        <span class="app-icon icon-projects" aria-hidden="true"><span class="icon-symbol">📁</span></span>
+        <span class="icon-name">Projects</span>
+      </a>
+<a class="desktop-icon" data-app="tasks" href="#tasks" draggable="false" title="Double-click to open Tasks">
+        <span class="app-icon icon-tasks" aria-hidden="true"><span class="icon-symbol">✅</span></span>
+        <span class="icon-name">Tasks</span>
+      </a>
+<a class="desktop-icon" data-app="contact" href="#contact" draggable="false" title="Double-click to open Contact">
+        <span class="app-icon icon-mail" aria-hidden="true"><span class="icon-symbol">✉️</span></span>
+        <span class="icon-name">Contact</span>
+      </a>
+<a class="desktop-icon" data-app="education" href="#education" draggable="false" title="Double-click to open Education">
+        <span class="app-icon icon-folder" aria-hidden="true"><span class="icon-symbol">🎓</span></span>
+        <span class="icon-name">Education</span>
+      </a>
+<a class="desktop-icon" data-app="skills" href="#skills" draggable="false" title="Double-click to open Skills">
+        <span class="app-icon icon-code" aria-hidden="true"><span class="icon-symbol">⚙️</span></span>
+        <span class="icon-name">Skills</span>
+      </a>
+<a class="desktop-icon" data-app="experience" href="#experience" draggable="false" title="Double-click to open Experience">
+        <span class="app-icon icon-briefcase" aria-hidden="true"><span class="icon-symbol">💼</span></span>
+        <span class="icon-name">Experience</span>
+      </a>
+<a class="desktop-icon" data-app="training" href="#training" draggable="false" title="Double-click to open Training">
+        <span class="app-icon icon-award" aria-hidden="true"><span class="icon-symbol">🏆</span></span>
+        <span class="icon-name">Training</span>
+      </a>
+<a class="desktop-icon" data-app="journey" href="#journey" draggable="false" title="Double-click to open My Journey">
+        <span class="app-icon icon-journey" aria-hidden="true"><span class="icon-symbol">🚀</span></span>
+        <span class="icon-name">My Journey</span>
+      </a>
+<a class="desktop-icon" data-app="cv" href="#cv" draggable="false" title="Double-click to open My CV.pdf">
+        <span class="app-icon icon-pdf" aria-hidden="true"><span class="icon-symbol">📄</span></span>
+        <span class="icon-name">My CV.pdf</span>
+      </a>
+<a class="desktop-icon" data-app="games" href="#games" draggable="false" title="Double-click to open Games">
+        <span class="app-icon icon-games" aria-hidden="true"><span class="icon-symbol">🎮</span></span>
+        <span class="icon-name">Games</span>
+      </a>
+<a class="desktop-icon" data-app="camera" href="#camera" draggable="false" title="Double-click to open Camera">
+        <span class="app-icon icon-camera" aria-hidden="true"><span class="icon-symbol">📷</span></span>
+        <span class="icon-name">Camera</span>
+      </a>
+<a class="desktop-icon" data-app="gallery" href="#gallery" draggable="false" title="Double-click to open Gallery">
+        <span class="app-icon icon-gallery" aria-hidden="true"><span class="icon-symbol">🖼️</span></span>
+        <span class="icon-name">Gallery</span>
+      </a>
+<a class="desktop-icon icon-bin" data-app="trash" href="#trash" draggable="false" title="Recycle Bin. Drag files here to delete them.">
+        <span class="app-icon icon-trash" aria-hidden="true"><span class="icon-symbol">🗑️</span><span class="bin-badge"></span></span>
+        <span class="icon-name">Recycle Bin</span>
+      </a>
+    </nav>
+    <div class="desktop-status"><span class="desktop-instruction">Double-click to open · drag to move · drop on the Recycle Bin to delete.</span><span class="touch-instruction">Tap a file to explore.</span><span>14 items · AyOS v2.0</span></div>
+  <aside id="stickyNote" class="desktop-note" aria-label="Tasks preview">
+    <div id="stickyHandle" class="note-handle"><h2><span aria-hidden="true">✳</span> A little reminder</h2><span aria-hidden="true">⠿</span></div>
+    <p id="stickyTaskCount">0 tasks remaining</p>
+    <div id="stickyTaskPreview"></div>
+    <button type="button" class="note-open" data-launch="tasks">Open my tasks <span aria-hidden="true">↗</span></button>
+    <p class="note-caption">A tiny space for your next big thing.</p>
+  </aside>
+    <div id="windowsLayer" class="window-layer" aria-label="Application windows"></div>
+  </main>
+  <footer class="taskbar" aria-label="Taskbar">
+    <button id="startButton" class="start-button" type="button" aria-label="Open application menu" aria-expanded="false" aria-controls="startMenu"><span class="brand-mark">Ay</span><span>Start</span></button>
+    <span class="taskbar-divider" aria-hidden="true"></span>
+    <div id="runningApps" class="running-apps" role="group" aria-label="Open applications"></div>
+    <div class="taskbar-right"><span class="taskbar-hint" id="taskbarHint">Your space. Your pace.</span><button id="showDesktopButton" class="show-desktop" type="button" title="Show desktop / restore windows" aria-label="Show desktop" aria-pressed="false"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 17h6M10 13v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+  </footer>
+  <section id="startMenu" class="start-menu" aria-label="Applications" hidden>
+    <div class="start-menu-header"><img src="profile.png" alt="" width="38" height="38"><div><strong>Aycan Kurt</strong><p>Welcome to my little world</p></div><span class="start-version">v2.0</span></div>
+    <label class="sr-only" for="appSearch">Find an application</label><input id="appSearch" type="search" placeholder="Find something to explore…" autocomplete="off">
+    <p class="start-menu-label">YOUR APPLICATIONS</p><div id="startApps" class="start-apps"></div><p id="noAppsMessage" class="no-apps-message" hidden>No applications found.</p>
+    <div class="start-menu-footer"><span><span class="online-dot" aria-hidden="true"></span> Available for opportunities</span><a href="https://github.com/Aycan-Kurt" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  </section>
+  <div id="desktopMenu" class="desktop-menu" role="menu" aria-label="Desktop actions" hidden>
+    <button class="menu-item" role="menuitem" type="button" data-desktop-action="show">▱ &nbsp; Show desktop</button>
+    <button class="menu-item" role="menuitem" type="button" data-desktop-action="arrange">⊞ &nbsp; Arrange open windows</button>
+    <button class="menu-item" role="menuitem" type="button" data-desktop-action="icons">⊡ &nbsp; Reset desktop icons</button>
+    <button class="menu-item" role="menuitem" type="button" data-desktop-action="trash">🗑 &nbsp; Open Recycle Bin</button>
+    <button class="menu-item" role="menuitem" type="button" data-desktop-action="about">✧ &nbsp; About Aycan</button>
+  </div>
+  <section id="calendarPanel" class="calendar-panel" aria-label="Calendar" hidden><p class="eyebrow">A LITTLE MOMENT IN TIME</p><h2 id="calendarHeading"></h2><div id="calendarGrid" class="calendar-grid"></div><p class="calendar-caption">Make something good today.</p></section>
+  <div id="desktopToast" class="desktop-toast" role="status" aria-live="polite" hidden></div>
+  <aside id="welcomeCard" class="welcome-card" aria-label="Welcome" hidden>
+    <img class="welcome-portrait" src="profile.png" alt="Aycan Kurt" width="58" height="58">
+    <div class="welcome-copy" role="status" aria-live="polite" aria-atomic="true">
+      <p class="welcome-kicker">A little hello</p>
+      <h2>Hi, I’m Aycan.</h2>
+      <p>I’m a Software Engineering student at Yaşar University. I enjoy building software and exploring data science and AI.</p>
+    </div>
+    <button id="dismissWelcome" type="button" aria-label="Dismiss welcome">×</button>
+    <span class="welcome-timer" aria-hidden="true"></span>
+  </aside>
+  <noscript><div class="noscript-message">AyOS needs JavaScript to open its desktop windows. You can still visit <a href="myprojects.html">Projects</a>, <a href="todo.html">Tasks</a>, <a href="contact.html">Contact</a> or <a href="Aycan_Kurt_CV.pdf">my CV</a>.</div></noscript>
+<template id="app-about">
+<section id="about"
+                         class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl border border-white overflow-hidden">
+
+                    <div class="flex items-center justify-between bg-slate-100 px-5 py-3 border-b border-slate-200">
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">💻</span>
+                            <span class="text-sm font-semibold text-slate-700">
+                                This PC / Aycan / Profile
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-4 text-slate-500 text-sm">
+
+                            <span aria-hidden="true">—</span>
+                            <span aria-hidden="true">□</span>
+
+                            <button type="button"
+                                    data-window-action="close"
+                                    data-window-id="about"
+                                    class="text-gray-500 hover:text-red-600 cursor-pointer px-2 rounded hover:bg-red-50 transition"
+                                    title="Close About Me"
+                                    aria-label="Close About Me">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 px-5 py-3 bg-white border-b border-gray-200 text-xs text-gray-500">
+
+                        <span>Home</span>
+                        <span>/</span>
+                        <span>Users</span>
+                        <span>/</span>
+                        <span class="text-indigo-700 font-semibold">
+                            Aycan Kurt
+                        </span>
+                    </div>
+
+                    <div class="p-6 md:p-10">
+
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+
+                            <img src="profile.png"
+                                 alt="Portrait of Aycan Kurt"
+                                 class="w-36 h-36 rounded-2xl object-cover border-4 border-white shadow-xl">
+
+                            <div class="flex-1 text-center md:text-left">
+
+                                <p class="text-xs text-indigo-600 font-semibold uppercase tracking-widest mb-3">
+                                    Welcome to my workspace
+                                </p>
+
+                                <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-3">
+                                    Hi, I'm Aycan.
+                                </h2>
+
+                                <p class="text-lg text-indigo-700 font-semibold mb-4">
+                                    Software Engineering Student
+                                </p>
+
+                                <p class="text-gray-600 leading-7">
+                                    I am a fourth-year Software Engineering student at Yaşar University with an interest in software development, data science, and artificial intelligence. Through my internships and academic projects, I have gained practical experience in developing software solutions and working with data. I enjoy problem-solving, learning new technologies, and building applications that address real-world challenges.
+                                </p>
+
+                                <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
+
+                                    <a href="Aycan_Kurt_CV.pdf"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-3 rounded-xl transition">
+                                        View My CV
+                                    </a>
+
+                                    <a href="myprojects.html"
+                                       class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-semibold px-5 py-3 rounded-xl transition">
+                                        Open Projects
+                                    </a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-slate-50 border-t border-slate-200 px-5 py-3">
+
+                        <span class="text-xs text-gray-500">
+                            Profile loaded successfully
+                        </span>
+
+                        <span class="text-xs text-green-700 font-semibold">
+                            ● Available
+                        </span>
+                    </div>
+                </section>
+</template>
+<template id="app-education">
+<section id="education"
+                         class="scroll-mt-6 bg-white/90 rounded-2xl shadow-xl border border-white overflow-hidden">
+
+                    <div class="bg-slate-100 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+
+                        <h2 class="font-bold text-gray-800">
+                            🎓 Education Explorer
+                        </h2>
+
+                        <button type="button"
+                                data-window-action="close"
+                                data-window-id="education"
+                                class="text-gray-500 hover:text-red-600 cursor-pointer px-2 rounded hover:bg-red-50 transition"
+                                title="Close Education"
+                                aria-label="Close Education">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="p-6 overflow-x-auto">
+
+                        <table class="w-full text-left border-collapse">
+
+                            <thead class="bg-indigo-100">
+                                <tr>
+                                    <th class="p-3 border border-indigo-200">Degree</th>
+                                    <th class="p-3 border border-indigo-200">Institution</th>
+                                    <th class="p-3 border border-indigo-200">Year</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td class="p-3 border border-indigo-200">
+                                        Bachelor of Science in Software Engineering
+                                    </td>
+
+                                    <td class="p-3 border border-indigo-200">
+                                        Yaşar University
+                                    </td>
+
+                                    <td class="p-3 border border-indigo-200">
+                                        2022 - 2027 (Expected)
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="p-3 border border-indigo-200">
+                                        High School Diploma
+                                    </td>
+
+                                    <td class="p-3 border border-indigo-200">
+                                        Bornova Anatolian High School
+                                    </td>
+
+                                    <td class="p-3 border border-indigo-200">
+                                        2017 - 2021
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+</template>
+<template id="app-skills">
+<section id="skills"
+                         class="scroll-mt-6 bg-white/90 rounded-2xl shadow-xl border border-white overflow-hidden">
+
+                    <div class="bg-slate-100 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+
+                        <h2 class="font-bold text-gray-800">
+                            ⚙️ Skills Manager
+                        </h2>
+
+                        <button type="button"
+                                data-window-action="close"
+                                data-window-id="skills"
+                                class="text-gray-500 hover:text-red-600 cursor-pointer px-2 rounded hover:bg-red-50 transition"
+                                title="Close Skills"
+                                aria-label="Close Skills">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <article class="bg-purple-50 rounded-xl p-5">
+
+                            <h3 class="text-lg font-bold text-purple-900 mb-3">
+                                Technical Skills
+                            </h3>
+
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Python</li>
+                                <li>Java</li>
+                                <li>PHP</li>
+                                <li>MySQL</li>
+                                <li>C</li>
+                                <li>C++</li>
+                                <li>Git</li>
+                            </ul>
+                        </article>
+
+                        <article class="bg-blue-50 rounded-xl p-5">
+
+                            <h3 class="text-lg font-bold text-blue-900 mb-3">
+                                Personal Skills
+                            </h3>
+
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Problem Solving</li>
+                                <li>Communication</li>
+                                <li>Teamwork</li>
+                                <li>Continuous Learning</li>
+                                <li>Analytical Thinking</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+</template>
+<template id="app-experience">
+<section id="experience"
+                         class="scroll-mt-6 bg-white/90 rounded-2xl shadow-xl border border-white overflow-hidden">
+
+                    <div class="bg-slate-100 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+
+                        <h2 class="font-bold text-gray-800">
+                            💼 Career Archive
+                        </h2>
+
+                        <button type="button"
+                                data-window-action="close"
+                                data-window-id="experience"
+                                class="text-gray-500 hover:text-red-600 cursor-pointer px-2 rounded hover:bg-red-50 transition"
+                                title="Close Experience"
+                                aria-label="Close Experience">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="p-6 space-y-6">
+
+                        <article class="bg-white border border-gray-200 rounded-xl p-5">
+
+                            <h3 class="text-xl font-bold text-indigo-900 mb-2">
+                                Adres Gezgini Yazılım
+                            </h3>
+
+                            <p class="text-sm text-gray-500 mb-3">
+                                Software Engineering Intern | August 2026 - September 2026
+                            </p>
+
+                            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                                <li>Developed an SEO analysis prototype using PHP and JavaScript.</li>
+                                <li>Contributed to the AG SEO Check Up project using PHP and JavaScript.</li>
+                                <li>Integrated PageSpeed Insights and Gemini APIs.</li>
+                            </ul>
+                        </article>
+
+                        <article class="bg-white border border-gray-200 rounded-xl p-5">
+
+                            <h3 class="text-xl font-bold text-indigo-900 mb-2">
+                                NISO Software Technologies Inc.
+                            </h3>
+
+                            <p class="text-sm text-gray-500 mb-3">
+                                Intern | July 2025 - September 2025
+                            </p>
+
+                            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                                <li>Worked on data preprocessing and feature engineering.</li>
+                                <li>Developed machine learning models using Python and scikit-learn.</li>
+                                <li>Participated in model training and evaluation.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+</template>
+<template id="app-training">
+<section id="training"
+                         class="scroll-mt-6 bg-white/90 rounded-2xl shadow-xl border border-white overflow-hidden">
+
+                    <div class="bg-slate-100 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+
+                        <h2 class="font-bold text-gray-800">
+                            🏆 Training &amp; Certifications
+                        </h2>
+
+                        <button type="button"
+                                data-window-action="close"
+                                data-window-id="training"
+                                class="text-gray-500 hover:text-red-600 cursor-pointer px-2 rounded hover:bg-red-50 transition"
+                                title="Close Training"
+                                aria-label="Close Training">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+
+                        <article class="bg-purple-50 rounded-xl p-5">
+
+                            <h3 class="text-xl font-bold text-purple-900 mb-3">
+                                Google AI &amp; Technology Academy
+                            </h3>
+
+                            <p class="text-gray-600 mb-3">
+                                November 2025 - August 2026 | Program Completed - Certificate Pending
+                            </p>
+
+                            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                                <li>Selected as one of 1,500 scholarship recipients among 31,700 applicants nationwide.</li>
+                                <li>Completed training in Artificial Intelligence, Machine Learning, and Data Analysis.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+</template>
+<template id="app-journey">
+<section id="journey"
+                         class="scroll-mt-6 bg-white/90 rounded-2xl shadow-xl border border-white overflow-hidden">
+
+                    <div class="bg-slate-100 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+
+                        <h2 class="font-bold text-gray-800">
+                            🚀 My Journey
+                        </h2>
+
+                        <button type="button"
+                                data-window-action="close"
+                                data-window-id="journey"
+                                class="text-gray-500 hover:text-red-600 cursor-pointer px-2 rounded hover:bg-red-50 transition"
+                                title="Close Journey"
+                                aria-label="Close Journey">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+
+                        <ol class="space-y-5 border-l-4 border-indigo-200 pl-6">
+
+                            <li>
+                                <strong>
+                                    2022 - Started Software Engineering
+                                </strong>
+
+                                <p class="text-gray-600 mt-1">
+                                    Began my Bachelor's degree in Software Engineering at Yaşar University.
+                                </p>
+                            </li>
+
+                            <li>
+                                <strong>
+                                    2025 - First Software Internship
+                                </strong>
+
+                                <p class="text-gray-600 mt-1">
+                                    Completed an internship at NISO Software Technologies, gaining hands-on experience in Python, data preprocessing, and machine learning.
+                                </p>
+                            </li>
+
+                            <li>
+                                <strong>
+                                    2025 - 2026 - Google AI &amp; Technology Academy
+                                </strong>
+
+                                <p class="text-gray-600 mt-1">
+                                    Completed an artificial intelligence training program focused on machine learning, data analysis, and AI technologies.
+                                </p>
+                            </li>
+
+                            <li>
+                                <strong>
+                                    2026 - Software Engineering Internship
+                                </strong>
+
+                                <p class="text-gray-600 mt-1">
+                                    Completed my internship at Adres Gezgini, contributing to the development of a technical SEO analysis tool using PHP and JavaScript.
+                                </p>
+                            </li>
+
+                            <li>
+                                <strong>
+                                    2027 - Expected Graduation
+                                </strong>
+
+                                <p class="text-gray-600 mt-1">
+                                    Expected to graduate from Yaşar University with a degree in Software Engineering.
+                                </p>
+                            </li>
+
+                        </ol>
+                    </div>
+                </section>
+</template>
+<template id="app-camera">
+<section id="camera"><div></div>
+  <div class="cam-app" tabindex="-1">
+    <div class="cam-stage">
+      <video class="cam-video" playsinline muted autoplay></video>
+      <div class="cam-grid-lines" aria-hidden="true"></div>
+      <div class="cam-placeholder">
+        <div class="cam-message">
+          <span class="cam-lens" aria-hidden="true">📷</span>
+          <strong>Camera is off</strong>
+          <p>Turn it on to take a photo. Everything stays on this device.</p>
+          <button type="button" class="cam-start">Turn on camera</button>
+        </div>
+      </div>
+      <div class="cam-countdown" aria-live="assertive" hidden></div>
+      <div class="cam-flash" aria-hidden="true"></div>
+      <span class="cam-live-dot" aria-hidden="true">● LIVE</span>
+    </div>
+    <div class="cam-filters" role="group" aria-label="Photo filters"></div>
+    <div class="cam-bar">
+      <div class="cam-tools">
+        <button type="button" class="cam-tool" data-cam="timer" aria-pressed="false" title="Self-timer"><span aria-hidden="true">⏱</span><span>Off</span></button>
+        <button type="button" class="cam-tool" data-cam="mirror" aria-pressed="true" title="Mirror preview"><span aria-hidden="true">⇋</span><span>Mirror</span></button>
+        <button type="button" class="cam-tool" data-cam="grid" aria-pressed="false" title="Grid lines"><span aria-hidden="true">#</span><span>Grid</span></button>
+        <button type="button" class="cam-tool" data-cam="switch" title="Switch camera" hidden><span aria-hidden="true">⟲</span><span>Flip</span></button>
+      </div>
+      <button type="button" class="cam-shutter" aria-label="Take photo" title="Take photo" disabled><span></span></button>
+      <div class="cam-side"><button type="button" class="cam-last" aria-label="Open Gallery" title="Open Gallery"></button></div>
+    </div>
+  </div>
+</section>
+</template>
+<template id="app-gallery">
+<section id="gallery"><div></div>
+  <div class="gal-app">
+    <div class="gal-toolbar">
+      <div><strong>My Photos</strong> <span class="gal-count">0 photos</span></div>
+      <div class="gal-actions">
+        <button type="button" class="gal-button" data-gal="import"><span aria-hidden="true">⤒</span> Import</button>
+        <button type="button" class="gal-button is-primary" data-gal="camera"><span aria-hidden="true">📷</span> Camera</button>
+        <input class="gal-input" type="file" accept="image/*" multiple hidden>
+      </div>
+    </div>
+    <div class="gal-grid"></div>
+    <div class="gal-empty" hidden>
+      <span aria-hidden="true">🖼️</span>
+      <strong>No photos yet</strong>
+      <p>Take one with the Camera, import pictures from your computer, or drop image files here.</p>
+      <button type="button" class="gal-button is-primary" data-gal="camera">Open Camera</button>
+    </div>
+    <div class="gal-viewer" tabindex="-1" role="dialog" aria-label="Photo viewer" hidden>
+      <div class="gal-viewer-top">
+        <span class="gal-viewer-caption"></span>
+        <div class="gal-viewer-tools">
+          <button type="button" data-viewer="download" title="Save to computer">⤓ Save</button>
+          <button type="button" data-viewer="delete" title="Move to Recycle Bin">🗑 Delete</button>
+          <button type="button" data-viewer="close" aria-label="Close viewer" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+      <img class="gal-viewer-image" alt="">
+      <button type="button" class="gal-nav is-prev" data-viewer="prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="gal-nav is-next" data-viewer="next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+</section>
+</template>
+<template id="app-trash">
+<section id="trash"><div></div>
+  <div class="bin-app">
+    <div class="bin-toolbar">
+      <label class="bin-all"><input type="checkbox" class="bin-select-all"> <span>Select all</span></label>
+      <span class="bin-count">0 items</span>
+      <div class="bin-actions">
+        <button type="button" class="bin-button is-primary" data-bin="restore-selected"><span aria-hidden="true">↶</span> Restore selected<span class="bin-selected-count"></span></button>
+        <button type="button" class="bin-button" data-bin="restore-all"><span aria-hidden="true">⟲</span> Restore all</button>
+        <button type="button" class="bin-button is-danger" data-bin="empty"><span aria-hidden="true">✕</span> Empty bin</button>
+      </div>
+    </div>
+    <div class="bin-confirm" role="alertdialog" aria-label="Empty the Recycle Bin?" hidden>
+      <p><strong>Empty the Recycle Bin?</strong> Photos and tasks in it will be deleted forever. Desktop files can still be brought back with “Reset desktop icons” in the desktop's right-click menu.</p>
+      <div><button type="button" class="bin-button" data-confirm="no">Keep them</button><button type="button" class="bin-button is-danger" data-confirm="yes">Delete forever</button></div>
+    </div>
+    <div class="bin-list" role="list"></div>
+    <div class="bin-empty" hidden>
+      <span aria-hidden="true">♻️</span>
+      <strong>The Recycle Bin is empty</strong>
+      <p>Drag desktop files or the to-do note onto the bin, or delete a task or a photo. They wait here until you restore them.</p>
+    </div>
+  </div>
+</section>
+</template>
+</body>
+</html>

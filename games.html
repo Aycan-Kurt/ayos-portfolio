@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    if (new URLSearchParams(location.search).get("app") === "1") {
+      document.documentElement.classList.add("embedded-app");
+    } else {
+      location.replace("index.html?open=games");
+    }
+  </script>
+  <title>AyOS Games | Minesweeper, Snake &amp; Solitaire</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="games-extra.css">
+  <link rel="stylesheet" href="cursors.css">
+  <script src="app-bridge.js" defer></script>
+  <script src="games.js" defer></script>
+  <script src="snake.js" defer></script>
+  <script src="solitaire.js" defer></script>
+  <script src="games-hub.js" defer></script>
+</head>
+<body>
+  <div class="games-hub">
+    <header class="hub-heading">
+      <div class="game-mark" aria-hidden="true">🎮</div>
+      <div><p class="game-eyebrow">AYOS GAMES</p><h1>Game Corner</h1><p class="game-subtitle">Three little classics for a short break.</p></div>
+    </header>
+    <div class="hub-tabs" role="tablist" aria-label="Choose a game">
+      <button type="button" role="tab" id="tab-minesweeper" class="hub-tab" aria-controls="panel-minesweeper" aria-selected="true" data-game="minesweeper"><span aria-hidden="true">✹</span> Minesweeper</button>
+      <button type="button" role="tab" id="tab-snake" class="hub-tab" aria-controls="panel-snake" aria-selected="false" tabindex="-1" data-game="snake"><span aria-hidden="true">🐍</span> Snake</button>
+      <button type="button" role="tab" id="tab-solitaire" class="hub-tab" aria-controls="panel-solitaire" aria-selected="false" tabindex="-1" data-game="solitaire"><span aria-hidden="true">🂡</span> Solitaire</button>
+    </div>
+
+    <main id="panel-minesweeper" class="game-app hub-panel" role="tabpanel" aria-labelledby="tab-minesweeper">
+      <h2 id="gameTitle" class="sr-only">Minesweeper</h2>
+      <section class="game-card" aria-label="Minesweeper game">
+        <div class="game-toolbar">
+          <label for="gameDifficulty" class="difficulty-label">Field
+            <select id="gameDifficulty"><option value="easy">Little field · 9 × 9</option><option value="medium">Bigger field · 12 × 12</option></select>
+          </label>
+          <button id="newGameButton" class="new-game" type="button"><span aria-hidden="true">↻</span> New game</button>
+        </div>
+        <div class="game-scoreboard">
+          <div class="game-stat"><span aria-hidden="true">⚑</span><div><strong id="minesRemaining">10</strong><span>mines left</span></div></div>
+          <button id="gameFace" class="game-face" type="button" aria-label="Start a new game" title="Start a new game">☺</button>
+          <div class="game-stat time-stat"><span aria-hidden="true">◷</span><div><strong id="gameTimer">00:00</strong><span>your time</span></div></div>
+        </div>
+        <div id="gameBoard" class="mine-board" role="grid" aria-label="Minesweeper field" aria-describedby="gameInstructions"></div>
+        <div class="game-status" id="gameStatus" role="status" aria-live="polite">Pick a square to begin. Your first move is always safe.</div>
+        <button id="flagModeButton" class="flag-mode" type="button" aria-pressed="false"><span aria-hidden="true">⚑</span> Flag mode <span id="flagModeLabel">off</span></button>
+      </section>
+      <p id="gameInstructions" class="game-instructions">Click to uncover · Right-click to flag<br><span>Touch: switch on flag mode. Keyboard: arrows, Enter to uncover, F to flag.</span></p>
+    </main>
+
+    <section id="panel-snake" class="game-app hub-panel" role="tabpanel" aria-labelledby="tab-snake" hidden>
+      <h2 class="sr-only">Snake</h2>
+      <div class="game-card snake-card">
+        <div class="game-toolbar">
+          <label for="snakeSpeed" class="difficulty-label">Speed
+            <select id="snakeSpeed"><option value="slow">Relaxed</option><option value="normal" selected>Normal</option><option value="fast">Speedy</option></select>
+          </label>
+          <label class="snake-walls"><input type="checkbox" id="snakeWrap"> Pass through walls</label>
+          <button id="snakeNew" class="new-game" type="button"><span aria-hidden="true">↻</span> New game</button>
+        </div>
+        <div class="game-scoreboard">
+          <div class="game-stat"><span aria-hidden="true">🍓</span><div><strong id="snakeScore">0</strong><span>score</span></div></div>
+          <button id="snakePause" class="game-face" type="button" aria-label="Start" title="Start / pause (Space)">▶</button>
+          <div class="game-stat time-stat"><span aria-hidden="true">★</span><div><strong id="snakeBest">0</strong><span>best</span></div></div>
+        </div>
+        <div class="snake-stage">
+          <canvas id="snakeCanvas" width="400" height="400" role="img" aria-label="Snake game field"></canvas>
+          <div id="snakeOverlay" class="snake-overlay"><strong>Snake</strong><span>Press Space or ▶ to start.<br>Eat the berries, don't bite your tail!</span></div>
+        </div>
+        <div class="game-status" id="snakeStatus" role="status" aria-live="polite">Arrow keys or WASD to steer. Swipe on touch screens.</div>
+        <div class="snake-pad" aria-label="Direction buttons">
+          <button type="button" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" data-dir="left" aria-label="Left">◀</button>
+          <button type="button" data-dir="down" aria-label="Down">▼</button>
+          <button type="button" data-dir="right" aria-label="Right">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-solitaire" class="game-app hub-panel solitaire-panel" role="tabpanel" aria-labelledby="tab-solitaire" hidden>
+      <h2 class="sr-only">Solitaire</h2>
+      <div class="game-card sol-card">
+        <div class="sol-toolbar">
+          <label for="solDraw" class="difficulty-label">Draw
+            <select id="solDraw"><option value="1">1 card</option><option value="3">3 cards</option></select>
+          </label>
+          <div class="sol-stats"><span>Moves <strong id="solMoves">0</strong></span><span>Time <strong id="solTime">00:00</strong></span></div>
+          <div class="sol-buttons">
+            <button id="solUndo" class="new-game" type="button" disabled><span aria-hidden="true">↶</span> Undo</button>
+            <button id="solAuto" class="new-game" type="button" hidden><span aria-hidden="true">⚡</span> Auto-finish</button>
+            <button id="solNew" class="new-game" type="button"><span aria-hidden="true">↻</span> New game</button>
+          </div>
+        </div>
+        <div id="solBoard" class="sol-board" aria-label="Solitaire table"></div>
+        <div class="game-status" id="solStatus" role="status" aria-live="polite">Drag cards, or click a card to send it to the best spot. Build the four foundations from Ace to King.</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

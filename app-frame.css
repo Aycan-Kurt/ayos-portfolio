@@ -1,0 +1,79 @@
+/* The original Tailwind app content lives inside the AyOS window chrome. */
+.embedded-app,
+.embedded-app body {
+    min-height: 100% !important;
+    margin: 0;
+    background: #fff !important;
+    color: #25304a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+}
+
+.embedded-app #top {
+    min-height: 0 !important;
+    padding: 0 !important;
+}
+
+.embedded-app #top > header,
+.embedded-app #top > footer,
+.embedded-app #top > div > nav[aria-label="Desktop shortcuts"],
+.embedded-app body > nav[aria-label="AyOS Dock"],
+.embedded-app main > section > div:first-child,
+.embedded-app main > section > nav[aria-label="Folder path"],
+.embedded-app #ayosSky {
+    display: none !important;
+}
+
+.embedded-app #top > div {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.embedded-app main {
+    display: block;
+    min-width: 0;
+    width: 100%;
+}
+
+.embedded-app main > section {
+    min-height: 100%;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+}
+
+.embedded-app main > section > div[data-window-content]:not(:last-child) {
+    padding: clamp(20px, 4vw, 34px);
+}
+
+.embedded-app main > section > div[data-window-content]:last-child {
+    background: #f8f8fc;
+    border-color: #ececf5;
+}
+
+.embedded-app :focus-visible {
+    outline: 2px solid #7160b3;
+    outline-offset: 3px;
+}
+
+.embedded-app ::-webkit-scrollbar { width: 8px; height: 8px; }
+.embedded-app ::-webkit-scrollbar-track { background: #f6f5fa; }
+.embedded-app ::-webkit-scrollbar-thumb { border: 2px solid #f6f5fa; border-radius: 8px; background: #c9c2dd; }
+
+@media (max-width: 440px) {
+    .embedded-app main > section > div[data-window-content]:not(:last-child) { padding: 18px; }
+    .embedded-app #taskForm { gap: 10px; }
+    .embedded-app #taskForm > div { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .embedded-app *, .embedded-app *::before, .embedded-app *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

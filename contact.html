@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (new URLSearchParams(location.search).get("app") === "1") {
+            document.documentElement.classList.add("embedded-app");
+        } else {
+            location.replace("index.html?open=contact");
+        }
+    </script>
+    <title>AyOS | Contact</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="app-frame.css">
+    <link rel="stylesheet" href="cursors.css">
+    <script src="app-bridge.js" defer></script>
+    <script src="https://cdn.tailwindcss.com" defer></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-200 via-purple-300 to-pink-200 text-gray-800">
+
+    <div id="top" class="min-h-screen pb-28">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-5">
+            <a href="index.html"
+               class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <span class="bg-indigo-600 text-white font-bold px-3 py-2 rounded-xl shadow">Ay</span>
+                <div>
+                    <h1 class="text-xl font-bold text-indigo-950">AyOS</h1>
+                    <p class="text-xs text-indigo-700">Personal Operating System · v1.0</p>
+                </div>
+            </a>
+
+            <span class="hidden sm:block text-sm text-indigo-900">
+                Aycan Kurt's Desktop
+            </span>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Desktop Shortcuts -->
+            <nav aria-label="Desktop shortcuts"
+                 class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-3 content-start">
+
+                <a href="index.html"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/40 hover:-translate-y-1 transition focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    <span class="w-16 h-16 bg-purple-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">🏠</span>
+                    <span class="text-sm font-medium text-indigo-950">Home</span>
+                </a>
+
+                <a href="myprojects.html"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/40 hover:-translate-y-1 transition focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    <span class="w-16 h-16 bg-blue-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">📁</span>
+                    <span class="text-sm font-medium text-indigo-950">Projects</span>
+                </a>
+
+                <a href="todo.html"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/40 hover:-translate-y-1 transition focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    <span class="w-16 h-16 bg-green-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">✅</span>
+                    <span class="text-sm font-medium text-indigo-950">Tasks</span>
+                </a>
+
+                <a href="#contact"
+                   data-window-action="open"
+                   data-window-id="contact"
+                   aria-current="page"
+                   class="flex flex-col items-center gap-2 p-3 rounded-xl bg-white/60 border border-white shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    <span class="w-16 h-16 bg-pink-100 rounded-2xl shadow-md flex items-center justify-center text-3xl">✉️</span>
+                    <span class="text-sm font-bold text-indigo-950">Contact</span>
+                </a>
+            </nav>
+
+            <!-- Contact Window -->
+            <main class="lg:col-span-10 min-w-0">
+
+                <section id="contact"
+                         aria-labelledby="contact-heading"
+                         class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl border border-white overflow-hidden">
+
+                    <!-- Window Controls -->
+                    <div class="flex items-center justify-between bg-slate-100 px-4 sm:px-5 py-3 border-b border-slate-200">
+
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-lg" aria-hidden="true">✉️</span>
+                            <span class="text-sm font-semibold text-slate-700 truncate">
+                                This PC / Aycan / Contact
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-1 text-slate-600 text-sm">
+
+                            <button type="button"
+                                    data-window-action="minimize"
+                                    data-window-id="contact"
+                                    data-minimize-button
+                                    aria-label="Minimize Contact window"
+                                    title="Minimize / Restore"
+                                    class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-slate-200 transition">
+                                —
+                            </button>
+
+                            <button type="button"
+                                    data-window-action="maximize"
+                                    data-window-id="contact"
+                                    data-maximize-button
+                                    aria-label="Maximize Contact window"
+                                    title="Maximize / Restore"
+                                    class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-slate-200 transition">
+                                □
+                            </button>
+
+                            <button type="button"
+                                    data-window-action="close"
+                                    data-window-id="contact"
+                                    aria-label="Close Contact window"
+                                    title="Close"
+                                    class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-red-500 hover:text-white transition">
+                                ×
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Folder Path -->
+                    <nav data-window-content
+                         aria-label="Folder path"
+                         class="flex flex-wrap items-center gap-2 px-4 sm:px-5 py-3 bg-white border-b border-gray-200 text-xs sm:text-sm text-gray-500">
+
+                        <a href="index.html"
+                           class="hover:text-indigo-700 transition">
+                            Home
+                        </a>
+                        <span>/</span>
+                        <span>Aycan Kurt</span>
+                        <span>/</span>
+                        <span class="text-indigo-700 font-semibold" aria-current="page">
+                            Contact
+                        </span>
+                    </nav>
+
+                    <!-- Contact Content -->
+                    <div data-window-content class="p-5 sm:p-8">
+
+                        <div class="mb-7">
+
+                            <p class="text-xs text-indigo-600 font-semibold uppercase tracking-widest mb-2">
+                                Contact Center
+                            </p>
+
+                            <h2 id="contact-heading"
+                                class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                                Contact Me
+                            </h2>
+
+                            <p class="text-gray-600 mt-3 leading-7">
+                                Feel free to reach out by email or connect with me through LinkedIn and GitHub.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+                            <!-- Email -->
+                            <article class="flex flex-col bg-white rounded-2xl border border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition p-5">
+
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center text-2xl"
+                                          aria-hidden="true">✉️</span>
+
+                                    <div>
+                                        <p class="text-xs font-medium text-indigo-600">
+                                            Contact 01
+                                        </p>
+                                        <h3 class="text-lg font-bold text-indigo-950">
+                                            Email
+                                        </h3>
+                                    </div>
+                                </div>
+
+                                <p class="text-sm text-gray-600 leading-6 mb-3">
+                                    The easiest way to send me a message.
+                                </p>
+
+                                <a href="mailto:aycankurt4@gmail.com"
+                                   class="text-sm text-indigo-700 break-all hover:underline mb-6">
+                                    aycankurt4@gmail.com
+                                </a>
+
+                                <div class="mt-auto">
+
+                                    <a href="mailto:aycankurt4@gmail.com"
+                                       class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+                                        Send Email
+                                    </a>
+                                </div>
+                            </article>
+
+                            <!-- LinkedIn -->
+                            <article class="flex flex-col bg-white rounded-2xl border border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition p-5">
+
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl"
+                                          aria-hidden="true">💼</span>
+
+                                    <div>
+                                        <p class="text-xs font-medium text-indigo-600">
+                                            Contact 02
+                                        </p>
+                                        <h3 class="text-lg font-bold text-indigo-950">
+                                            LinkedIn
+                                        </h3>
+                                    </div>
+                                </div>
+
+                                <p class="text-sm text-gray-600 leading-6 mb-3">
+                                    Connect with me and explore my professional profile.
+                                </p>
+
+                                <a href="https://www.linkedin.com/in/aycankurt"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="text-sm text-indigo-700 break-all hover:underline mb-6">
+                                    linkedin.com/in/aycankurt
+                                </a>
+
+                                <div class="mt-auto">
+
+                                    <a href="https://www.linkedin.com/in/aycankurt"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+                                        View LinkedIn
+                                    </a>
+                                </div>
+                            </article>
+
+                            <!-- GitHub -->
+                            <article class="flex flex-col bg-white rounded-2xl border border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition p-5">
+
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-2xl"
+                                          aria-hidden="true">💻</span>
+
+                                    <div>
+                                        <p class="text-xs font-medium text-indigo-600">
+                                            Contact 03
+                                        </p>
+                                        <h3 class="text-lg font-bold text-indigo-950">
+                                            GitHub
+                                        </h3>
+                                    </div>
+                                </div>
+
+                                <p class="text-sm text-gray-600 leading-6 mb-3">
+                                    Take a look at my repositories and software projects.
+                                </p>
+
+                                <a href="https://github.com/Aycan-Kurt"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="text-sm text-indigo-700 break-all hover:underline mb-6">
+                                    github.com/Aycan-Kurt
+                                </a>
+
+                                <div class="mt-auto">
+
+                                    <a href="https://github.com/Aycan-Kurt"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+                                        View GitHub
+                                    </a>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div data-window-content
+                         class="flex items-center justify-between gap-3 flex-wrap bg-slate-50 border-t border-slate-200 px-5 py-3">
+
+                        <span class="text-xs text-gray-500">
+                            3 contact methods
+                        </span>
+
+                        <span class="text-xs text-green-700 font-semibold">
+                            ● Folder opened successfully
+                        </span>
+                    </div>
+
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-indigo-900 px-6 py-6">
+
+            <p>&copy; 2026 Aycan Kurt - Personal Portfolio</p>
+            <p class="mt-1">
+                AyOS v1.0 | Built with HTML, Tailwind CSS &amp; JavaScript
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-3">
+
+                <a href="mailto:aycankurt4@gmail.com"
+                   class="hover:text-purple-700 transition">
+                    Email
+                </a>
+
+                <a href="https://github.com/Aycan-Kurt"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hover:text-purple-700 transition">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/aycankurt"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hover:text-purple-700 transition">
+                    LinkedIn
+                </a>
+
+                <a href="#top"
+                   class="hover:text-purple-700 transition">
+                    Back to Top ↑
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dock -->
+    <nav aria-label="AyOS Dock"
+         class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 sm:gap-3 bg-white/80 backdrop-blur-md border border-white/60 rounded-2xl shadow-xl px-3 sm:px-4 py-3 max-w-full">
+
+        <a href="index.html"
+           aria-label="AyOS Desktop"
+           class="bg-indigo-600 text-white font-bold w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center hover:bg-purple-600 hover:scale-110 transition">
+            Ay
+        </a>
+
+        <span class="w-px h-8 bg-gray-300" aria-hidden="true"></span>
+
+        <a href="index.html"
+           aria-label="Desktop"
+           title="Desktop"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-100 flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition">
+            🏠
+        </a>
+
+        <a href="myprojects.html"
+           aria-label="Projects"
+           title="Projects"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-100 flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition">
+            📁
+        </a>
+
+        <a href="todo.html"
+           aria-label="Tasks"
+           title="Tasks"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-green-100 flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition">
+            ✅
+        </a>
+
+        <a href="contact.html"
+           aria-label="Contact"
+           aria-current="page"
+           title="Contact"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-pink-100 ring-2 ring-indigo-500 flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition">
+            ✉️
+        </a>
+
+        <span class="w-px h-8 bg-gray-300" aria-hidden="true"></span>
+
+        <a href="Aycan_Kurt_CV.pdf"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="View CV"
+           title="View CV"
+           class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-100 flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition">
+            📄
+        </a>
+    </nav>
+
+</body>
+</html>
